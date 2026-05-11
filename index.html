@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ChemBot</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
+
+body{
+background:#020817;
+color:white;
+overflow-x:hidden;
+}
+
+/* NAVBAR */
+
+nav{
+width:100%;
+height:90px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:0 60px;
+background:rgba(2,8,23,0.92);
+backdrop-filter:blur(12px);
+border-bottom:1px solid rgba(138,92,246,0.08);
+position:fixed;
+top:0;
+left:0;
+z-index:1000;
+}
+
+.logo h1{
+font-size:46px;
+font-weight:bold;
+}
+
+.logo p{
+font-size:14px;
+color:#d6c2ff;
+margin-top:4px;
+}
+
+nav a{
+text-decoration:none;
+color:white;
+font-size:18px;
+transition:0.3s;
+}
+
+nav a:hover{
+color:#b38cff;
+}
+
+/* HERO */
+
+.hero{
+width:100%;
+min-height:100vh;
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:160px 80px 80px 80px;
+gap:60px;
+}
+
+.left{
+width:50%;
+}
+
+.left h2{
+font-size:92px;
+line-height:0.95;
+font-weight:bold;
+}
+
+.gradient{
+background:linear-gradient(90deg,#b38cff,#8a5cf6);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.line{
+width:130px;
+height:4px;
+background:#8a5cf6;
+border-radius:20px;
+margin:30px 0;
+}
+
+.left p{
+font-size:20px;
+line-height:1.9;
+color:#d4d4d4;
+max-width:700px;
+}
+
+/* BUTTONS */
+
+.buttons{
+margin-top:40px;
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+}
+
+.btn{
+padding:16px 30px;
+border-radius:50px;
+border:1px solid rgba(138,92,246,0.18);
+background:rgba(255,255,255,0.04);
+color:white;
+font-size:16px;
+backdrop-filter:blur(10px);
+transition:0.3s;
+cursor:pointer;
+}
+
+.btn:hover{
+transform:translateY(-5px);
+border-color:rgba(138,92,246,0.4);
+box-shadow:0 0 25px rgba(138,92,246,0.15);
+}
+
+/* RIGHT */
+
+.right{
+width:50%;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.card{
+width:420px;
+height:420px;
+border-radius:40px;
+
+background:radial-gradient(circle at center,
+rgba(138,92,246,0.18),
+rgba(0,0,0,0.2));
+
+border:1px solid rgba(138,92,246,0.12);
+
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+
+box-shadow:0 0 70px rgba(138,92,246,0.08);
+
+backdrop-filter:blur(14px);
+}
+
+.card .emoji{
+font-size:120px;
+margin-bottom:20px;
+}
+
+.card h3{
+font-size:54px;
+margin-bottom:15px;
+}
+
+.card p{
+font-size:16px;
+letter-spacing:1px;
+color:#e6dcff;
+}
+
+/* SECTION */
+
+section{
+padding:100px 90px;
+}
+
+.section-title{
+font-size:62px;
+margin-bottom:50px;
+}
+
+/* ABOUT */
+
+.about-box{
+padding:50px;
+border-radius:35px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(138,92,246,0.08);
+backdrop-filter:blur(12px);
+}
+
+.about-box p{
+font-size:20px;
+line-height:2;
+color:#d4d4d4;
+margin-bottom:25px;
+}
+
+/* FEATURE GRID */
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:28px;
+}
+
+.feature-card{
+padding:35px;
+border-radius:30px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(138,92,246,0.08);
+backdrop-filter:blur(12px);
+transition:0.3s;
+}
+
+.feature-card:hover{
+transform:translateY(-6px);
+border-color:rgba(138,92,246,0.25);
+}
+
+.feature-card h3{
+font-size:30px;
+margin-bottom:18px;
+}
+
+.feature-card p{
+font-size:17px;
+line-height:1.8;
+color:#d4d4d4;
+}
+
+/* SEARCH */
+
+.search-box{
+padding:50px;
+border-radius:35px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(138,92,246,0.08);
+backdrop-filter:blur(12px);
+}
+
+input{
+width:100%;
+padding:18px;
+margin-top:18px;
+border:none;
+border-radius:18px;
+background:#0c1428;
+color:white;
+font-size:16px;
+outline:none;
+}
+
+.action-btn{
+margin-top:25px;
+padding:16px 28px;
+border:none;
+border-radius:40px;
+background:linear-gradient(90deg,#b38cff,#8a5cf6);
+color:white;
+font-size:17px;
+cursor:pointer;
+transition:0.3s;
+}
+
+.action-btn:hover{
+transform:translateY(-4px);
+}
+
+.result{
+margin-top:35px;
+padding:28px;
+border-radius:25px;
+background:rgba(138,92,246,0.08);
+display:none;
+line-height:1.9;
+}
+
+/* BADGES */
+
+.badge{
+display:inline-block;
+padding:8px 16px;
+border-radius:30px;
+margin-bottom:15px;
+font-size:14px;
+font-weight:bold;
+}
+
+.green{
+background:#1e8e3e;
+}
+
+.yellow{
+background:#d29922;
+}
+
+.red{
+background:#c5221f;
+}
+
+/* FUTURE */
+
+.future-box{
+margin-top:40px;
+padding:50px;
+border-radius:35px;
+background:rgba(255,255,255,0.04);
+border:1px solid rgba(138,92,246,0.08);
+}
+
+.future-box p{
+font-size:20px;
+line-height:2;
+color:#d4d4d4;
+}
+
+/* FOOTER */
+
+footer{
+padding:40px;
+text-align:center;
+font-size:16px;
+color:#d6c2ff;
+border-top:1px solid rgba(138,92,246,0.08);
+}
+
+/* MOBILE */
+
+@media(max-width:1100px){
+
+.hero{
+flex-direction:column;
+text-align:center;
+padding-top:140px;
+}
+
+.left,
+.right{
+width:100%;
+}
+
+.left h2{
+font-size:64px;
+}
+
+.line{
+margin:auto;
+margin-top:25px;
+margin-bottom:25px;
+}
+
+.buttons{
+justify-content:center;
+}
+
+.card{
+width:340px;
+height:340px;
+}
+
+.card .emoji{
+font-size:90px;
+}
+
+.card h3{
+font-size:40px;
+}
+
+}
+
+@media(max-width:700px){
+
+.left h2{
+font-size:48px;
+}
+
+.section-title{
+font-size:42px;
+}
+
+section{
+padding:80px 30px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+
+<nav>
+
+<div class="logo">
+<h1>CHEMBOT</h1>
+<p>Chemical Awareness System</p>
+</div>
+
+<a href="#">Bot Ecosystem</a>
+
+</nav>
+
+<!-- HERO -->
+
+<section class="hero">
+
+<div class="left">
+
+<h2>
+SEARCH.<br>
+UNDERSTAND.<br>
+<span class="gradient">CHEMICALS SAFELY.</span>
+</h2>
+
+<div class="line"></div>
+
+<p>
+ChemBot is an awareness-driven chemical guidance platform focused on helping people understand chemicals, household products, cleaning substances, their risks, environmental impact, and safe usage practices through preventive technology.
+</p>
+
+<div class="buttons">
+
+<button class="btn">
+🧪 Chemical Awareness
+</button>
+
+<button class="btn">
+⚠️ Safety Detection
+</button>
+
+<button class="btn">
+🌍 Environmental Impact
+</button>
+
+</div>
+
+</div>
+
+<div class="right">
+
+<div class="card">
+
+<div class="emoji">🧪</div>
+
+<h3>CHEMBOT</h3>
+
+<p>
+Awareness Before Exposure
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section>
+
+<h2 class="section-title">
+<span class="gradient">About ChemBot</span>
+</h2>
+
+<div class="about-box">
+
+<p>
+ChemBot is designed to help people become more aware of the chemicals they interact with in everyday life — from household cleaners and detergents to industrial compounds and common substances.
+</p>
+
+<p>
+The platform focuses on chemical awareness, safe usage guidance, environmental understanding, and preventive education rather than encouraging unsafe experimentation.
+</p>
+
+<p>
+ChemBot represents the Bot Ecosystem philosophy of using awareness-driven technology to help people make safer and more responsible decisions.
+</p>
+
+</div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section>
+
+<h2 class="section-title">
+<span class="gradient">Core Features</span>
+</h2>
+
+<div class="feature-grid">
+
+<div class="feature-card">
+<h3>🧪 Chemical Search</h3>
+
+<p>
+Search common chemicals and understand their usage, risks, and safety awareness.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>⚠️ Safety Awareness</h3>
+
+<p>
+Provides awareness about harmful effects, misuse dangers, and safe handling practices.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🏠 Household Guidance</h3>
+
+<p>
+Explains how chemicals are used in cleaning, sanitation, and household environments.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🌍 Environmental Impact</h3>
+
+<p>
+Highlights how chemical misuse affects water, air, soil, and sustainability.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🧠 Preventive Education</h3>
+
+<p>
+Encourages safer chemical awareness and responsible everyday practices.
+</p>
+</div>
+
+<div class="feature-card">
+<h3>🔬 Future Expansion</h3>
+
+<p>
+Future systems may include label scanning, recognition systems, and safety databases.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<!-- SEARCH -->
+
+<section>
+
+<h2 class="section-title">
+<span class="gradient">Chemical Explorer</span>
+</h2>
+
+<div class="search-box">
+
+<input
+id="chemicalInput"
+placeholder="Search chemicals like Bleach, Ammonia, Acetone..."
+>
+
+<button class="action-btn" onclick="searchChemical()">
+Search Chemical
+</button>
+
+<div class="result" id="resultBox">
+
+<div id="riskBadge"></div>
+
+<h2 id="chemTitle"></h2>
+
+<p id="chemUse"></p>
+
+<p id="chemRisk"></p>
+
+<p id="chemSafe"></p>
+
+<p id="chemImpact"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- FUTURE -->
+
+<section>
+
+<h2 class="section-title">
+<span class="gradient">Future Vision</span>
+</h2>
+
+<div class="future-box">
+
+<p>
+Future versions of ChemBot may include smart label recognition, camera-assisted ingredient scanning, QR-based chemical awareness systems, environmental impact analysis, household safety intelligence, and interactive chemical education systems designed to improve safety awareness through ethical and preventive technology.
+</p>
+
+</div>
+
+</section>
+
+<footer>
+
+<p><b>CHEMBOT • Part of Bot Ecosystem</b></p>
+
+<p>
+Created By Purv
+</p>
+
+<p>
+“Awareness prevents unnecessary harm.”
+</p>
+
+</footer>
+
+<script>
+
+const chemicals={
+
+"bleach":{
+name:"Bleach",
+use:"Used for cleaning and disinfection.",
+risk:"May cause skin irritation and breathing problems if misused.",
+safe:"Never mix with ammonia or acids. Use gloves and ventilation.",
+impact:"Improper disposal may affect aquatic ecosystems.",
+badge:"red"
+},
+
+"ammonia":{
+name:"Ammonia",
+use:"Used in cleaning products and industrial processes.",
+risk:"Strong fumes may irritate eyes and lungs.",
+safe:"Use in open spaces and avoid mixing with bleach.",
+impact:"Excess release may affect water systems.",
+badge:"yellow"
+},
+
+"acetone":{
+name:"Acetone",
+use:"Used in nail polish removers and solvents.",
+risk:"Highly flammable and may cause dizziness.",
+safe:"Keep away from heat and open flames.",
+impact:"Large releases may contribute to air pollution.",
+badge:"yellow"
+},
+
+"hydrogen peroxide":{
+name:"Hydrogen Peroxide",
+use:"Used as disinfectant and cleaning agent.",
+risk:"Concentrated forms may irritate skin and eyes.",
+safe:"Store carefully and avoid direct contact.",
+impact:"Generally lower environmental persistence.",
+badge:"green"
+},
+
+"detergent":{
+name:"Detergent",
+use:"Used for washing clothes and cleaning.",
+risk:"Excessive exposure may irritate skin.",
+safe:"Avoid direct prolonged contact.",
+impact:"Improper disposal affects water quality.",
+badge:"yellow"
+},
+
+"chlorine":{
+name:"Chlorine",
+use:"Used in water treatment and cleaning.",
+risk:"High exposure may affect respiratory health.",
+safe:"Use only recommended quantities.",
+impact:"Can affect aquatic life if overused.",
+badge:"red"
+}
+
+};
+
+function riskColor(type){
+
+if(type==="green"){
+return '<div class="badge green">Low Risk</div>';
+}
+
+if(type==="yellow"){
+return '<div class="badge yellow">Moderate Risk</div>';
+}
+
+if(type==="red"){
+return '<div class="badge red">High Risk</div>';
+}
+
+}
+
+function searchChemical(){
+
+let chem=
+document.getElementById("chemicalInput")
+.value.toLowerCase().trim();
+
+let data=chemicals[chem];
+
+document.getElementById("resultBox")
+.style.display="block";
+
+if(!data){
+
+document.getElementById("riskBadge")
+.innerHTML=
+'<div class="badge red">Not Found</div>';
+
+document.getElementById("chemTitle")
+.innerHTML=
+"Chemical Not Found";
+
+document.getElementById("chemUse")
+.innerHTML=
+"Try searching another chemical.";
+
+document.getElementById("chemRisk").innerHTML="";
+document.getElementById("chemSafe").innerHTML="";
+document.getElementById("chemImpact").innerHTML="";
+
+return;
+
+}
+
+document.getElementById("riskBadge")
+.innerHTML=
+riskColor(data.badge);
+
+document.getElementById("chemTitle")
+.innerHTML=
+data.name;
+
+document.getElementById("chemUse")
+.innerHTML=
+"<b>Usage:</b> " + data.use;
+
+document.getElementById("chemRisk")
+.innerHTML=
+"<b>Possible Risk:</b> " + data.risk;
+
+document.getElementById("chemSafe")
+.innerHTML=
+"<b>Safety Guidance:</b> " + data.safe;
+
+document.getElementById("chemImpact")
+.innerHTML=
+"<b>Environmental Impact:</b> " + data.impact;
+
+}
+
+</script>
+
+</body>
+
+</html>
